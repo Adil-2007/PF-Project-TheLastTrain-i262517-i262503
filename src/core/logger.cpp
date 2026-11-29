@@ -163,7 +163,7 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor, int& playerRo
     return true;
 }
 
-void writeGaemSummaryReport(const char* filename, int score, int remainingEnergy, int remainingTime, const bool objectives[NUM_OBJECTIVES], bool victory)
+void writeGameSummaryReport(const char* filename, int score, int remainingEnergy, int remainingTime, const bool objectives[NUM_OBJECTIVES], bool victory)
 {
     std::ofstream fout(filename);
     if(!fout)

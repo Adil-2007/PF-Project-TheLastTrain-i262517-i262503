@@ -68,9 +68,11 @@ bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS
             if(col < len)
                 c = line[col];
             else
+            {
                 c = ' ';
+            }
             
-                if(c == CONN_DOOR || c == CONN_WINDOW || c == CONN_LOCKED_DOOR || c == CONN_SOLID_WALL)
+            if(c == CONN_DOOR || c == CONN_WINDOW || c == CONN_LOCKED_DOOR || c == CONN_SOLID_WALL)
                     horizontalConn[floor - 1][g] = c;
         }
 
@@ -104,7 +106,7 @@ bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS
         if(roomEntities[0][3][e] == ENT_ENERGY_PACK)
             packs++;
     }
-    if(packs == 1 && entityCounts[0][3] << MAX_ENTITIES_PER_ROOM)
+    if(packs == 1 && entityCounts[0][3] < MAX_ENTITIES_PER_ROOM)
     {
         roomEntities[0][3][entityCounts[0][3]] = ENT_ENERGY_PACK;
         entityCounts[0][3]++;
@@ -245,6 +247,7 @@ bool validateStartingRoom(int startFloor, int startRoom, const char horizontalCo
         return false;
     if(startFloor == 5 && startRoom == 2)
         return false;
+    return true;
 }
 
 const char* getEntityName(char entitySymbol)

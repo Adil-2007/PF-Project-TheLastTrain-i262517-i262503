@@ -13,9 +13,10 @@ int clampInt(int val, int minVal, int maxVal)       // Keeps a value inside [min
         return minVal;
     if(val > minVal)
         return maxVal;
+    return val;
 }
 
-void trimWhiteSpace(char* str)      // Removes spaces / tabs/ newlines/ from both ends of a c-string
+void trimWhitespace(char* str)      // Removes spaces / tabs/ newlines/ from both ends of a c-string
 {
     if(str == nullptr)
         return;

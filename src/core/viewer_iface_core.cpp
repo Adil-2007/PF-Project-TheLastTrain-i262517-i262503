@@ -1,6 +1,6 @@
 #include "viewer_iface.h"
 #include "util.h"
-#include "level.cpp"
+#include "level.h"
 #include <iostream>
 using namespace std;
 

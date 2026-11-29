@@ -11,6 +11,13 @@ bool canUseLift1(int fromFloor, int toFloor)
     return (fromFloor == 1 && toFloor == 2) || (fromFloor == 2 && toFloor == 1);
 }
 
+
+static bool isLift2Floor(int floor)
+{
+    return floor == 2 || floor == 4 || floor == 5;
+}
+
+
 // lift 2 works normally once repaired and only while emergency
 bool canUseLift2(int fromFloor, int toFloor, bool lift2Operational, int emergencyTripsLeft) 
 {

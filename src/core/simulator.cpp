@@ -333,8 +333,7 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
             cout << "  >> Lift 2 is now fully operational!\n";
         else 
             cout << "  >> Collect the Lift Pass to ride Lift 2 normally.\n";
-
-            return true;
+        return true;
     }
 
 

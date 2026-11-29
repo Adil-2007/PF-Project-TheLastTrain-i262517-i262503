@@ -20,7 +20,7 @@ static bool isLift1Room(int floor, int room)
 
 // Lift 2 stop
 
-static bool isLiftRoom(int floor, int room) 
+static bool isLift2Room(int floor, int room) 
 {
     return room == 4 && (floor == 2 || floor == 4 || floor == 5);
 }
