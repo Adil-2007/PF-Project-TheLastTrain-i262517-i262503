@@ -169,9 +169,8 @@ void writeGameSummaryReport(const char* filename, int score, int remainingEnergy
     if(!fout)
         return;
 
-    fout << "===========================================\n";
-    fout << " THE LAST TRAIN - FINAL SESSION REPORT\n";
-    fout << "===========================================\n";
+
+    fout << "\n\n\tTHE LAST TRAIN - FINAL SESSION REPORT\n\n";
     fout << "RESULT     : " << (victory ? "VICTORY" : "DEFEAT") << "\n";
     if(!victory)
     {

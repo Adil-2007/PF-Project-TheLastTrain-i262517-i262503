@@ -11,7 +11,7 @@ int clampInt(int val, int minVal, int maxVal)       // Keeps a value inside [min
 {
     if(val < minVal)
         return minVal;
-    if(val > minVal)
+    if(val > maxVal)
         return maxVal;
     return val;
 }

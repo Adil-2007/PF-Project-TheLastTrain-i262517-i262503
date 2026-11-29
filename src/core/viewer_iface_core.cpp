@@ -2,6 +2,7 @@
 #include "util.h"
 #include "level.h"
 #include <iostream>
+#include <cstring>
 using namespace std;
 
 // Terminal UI and dashboard rendering using primitive parameters
@@ -46,7 +47,7 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
 
 void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCount)
 {
-    cout << "You sarch F" << floor << "-R" << room << " (" << getRoomName(floor, room) << ").\n";
+    cout << "You search F" << floor << "-R" << room << " (" << getRoomName(floor, room) << ").\n";
     if(entityCount == 0)
     {
         cout << " Nothing useful here.\n";
@@ -69,45 +70,62 @@ static const char MAP_CONN[NUM_FLOORS][ROOMS_PER_FLOOR - 1] = {
 };
 
 static const char* MAP_LEFT[NUM_FLOORS] = {
-    "S1 ", "S1 S2 ", "S2 ", "S3 ", "S3 "
+    "S1", "S1 S2", "S2", "S3", "S3"
 };
 
 static const char* MAP_RIGHT[NUM_FLOORS] = {
-    ""," L2", " (L2 bypasses F3)", "L2", "L2"
+    "","  L2", "  (L2 bypasses F3)", "  L2", "  L2"
 };
 
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
+    const int CELL = 13;
+    const int LEFT = 8;
     const char* border = "        +-------------+-------------+-------------+-------------+\n";
 
-    cout << "\n The LAST TRAIN - FACILITY MAP\n";
+    cout << "\n\tThe LAST TRAIN - FACILITY MAP\n\n";
     cout << border;
     
     for(int f = NUM_FLOORS; f >= 1; f--)
     {
-        cout << " " << MAP_LEFT[f - 1] << "|";      // Line1: Room code and connectors
+        cout << MAP_LEFT[f - 1];      // Line1: Room code and connector sitting on each wall
+        for(int i = (int)strlen(MAP_LEFT[f - 1]); i < LEFT; i++)
+            cout << ' ';
+        cout << '|';
         for(int r = 1; r <= ROOMS_PER_FLOOR; r++)
         {
-            cout << " F" << f << "-R" << r << " ";
+            for(int i = 0; i < 4; i++)
+                cout << ' ';
+            cout << "F" << f << "-R" << r;
+            for(int i = 6; i < CELL - 3; i++)
+                cout << ' ';
             if(r < ROOMS_PER_FLOOR)
                 cout << MAP_CONN[f - 1][r - 1];
+            else 
+                cout << '|';
         }
-        cout << "|" << MAP_RIGHT[f - 1] << "\n";
+        cout << MAP_RIGHT[f - 1] << "\n";
 
-        cout << " |";       // Line2: Player marker
+        // Line2: Player marker
+
+        for(int i = 0; i < LEFT; i++)
+            cout << ' ';
+        cout << "|";       
         for(int r = 1; r <= ROOMS_PER_FLOOR; r++)
         {
             if(f == playerFloor && r == playerRoom)
-                cout << " <YOU> ";
+                cout << "    <YOU>    ";
             else
-                cout << " ";
-            if(r < ROOMS_PER_FLOOR)
-                cout << "|";
+            {
+                for(int i = 0; i < CELL; i++)
+                    cout << ' ';
+            }
+            cout << '|';
         }
-        cout << "|\n";
+        cout << "\n";
         cout << border;
     }
-    cout << " D = Door  W = Window  L = Locked door  # = Wall   == Lift 1 (F1/F2, R2-R3)\n";
+    cout << " D = Door  W = Window  L = Locked door  # = Wall   = = Lift 1 (F1/F2, R2-R3)\n";
     cout << " S1: F1-R1 <-> F2-R1   S2: F2-R1 <-> F3-R1     S3: F4-R1 <-> F5-R1     L2: F2-R4/F4-R4/F5-R4\n\n";
 }
 

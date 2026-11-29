@@ -9,9 +9,9 @@
 // Modular implementation using primitive arrays for map parsing and verification
 
 // Room names, indexed[floor][room]
-static const char* ROOM_NAMES[NUM_FLOORS][ROOMS_PER_FLOOR] = {{"Entrance lobby", "Recpetion", "Waiting Area", "utility Room"}, {"Lounge", "Archive", "Lab", "Meeting Room"}, {"Stairwell Annex", "Security Vesitbule", "Animal room", "Control Room"}, {"First Aid satation", "Medical Room", "Maintenance Coridor", "Office"}, {"security room", "Train-Boarding Platform", "Storage Room", "Observation Deck"}};
+static const char* ROOM_NAMES[NUM_FLOORS][ROOMS_PER_FLOOR] = {{"Entrance lobby", "Recpetion", "Waiting Area", "utility Room"}, {"Lounge", "Archive", "Lab", "Meeting Room"}, {"Stairwell Annex", "Security Vesitbule", "Animal room", "Control Room"}, {"First Aid satation", "Medical Room", "Maintenance Corridor", "Office"}, {"security room", "Train-Boarding Platform", "Storage Room", "Observation Deck"}};
 
-
+// Reads building.txt
 bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
     for(int i = 0; i < NUM_FLOORS; i++)                 // Start with an empty building
@@ -64,14 +64,7 @@ bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS
         for(int g = 0; g < ROOMS_PER_FLOOR - 1; g++)
         {
             int col = base + 12 * (g + 1);
-            char c;
-            if(col < len)
-                c = line[col];
-            else
-            {
-                c = ' ';
-            }
-            
+            char c = (col < len) ? line[col] : ' ';
             if(c == CONN_DOOR || c == CONN_WINDOW || c == CONN_LOCKED_DOOR || c == CONN_SOLID_WALL)
                     horizontalConn[floor - 1][g] = c;
         }
@@ -122,6 +115,7 @@ static bool isYes(const char* value)
     return stringEquals(value, "YES") || stringEquals(value, "TRUE") || stringEquals(value, "1");
 }
 
+// Reads initial state.txt
 bool loadInitialState(const char* filename, int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft)
 {
     // Copied values from config.h
@@ -148,7 +142,7 @@ bool loadInitialState(const char* filename, int& playerFloor, int& playerRoom, i
     {
         char key[64];
         char value[64];
-        if(sscanf(line, " %63[^:] %63s", key, value) != 2)
+        if(sscanf(line, " %63[^:]: %63s", key, value) != 2)
             continue;
         trimWhitespace(key);
 
