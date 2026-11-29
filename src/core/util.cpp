@@ -64,7 +64,7 @@ bool stringEquals(const char* a, const char* b)     // Case-sensitive comparison
 void printHeader(const char* title)
 {
     cout << "\n========================================";
-    cout << " " << title << "\n";
+    cout << " " << title;
     cout << "========================================\n";
 }
 
