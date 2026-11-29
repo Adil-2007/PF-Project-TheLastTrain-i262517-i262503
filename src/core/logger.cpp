@@ -20,7 +20,7 @@ static const int SCORE_ITEM_OBJ[NUM_SCORE_ITEMS] = {
 };
 
 static const int SCORE_ITEM_POINTS[NUM_SCORE_ITEMS] = {
-    SCORE_KEY_COLLECT, SCORE_CLUE_FOUND, SCORE_CLUE_FOUND, SCORE_CLUE_FOUND, SCORE_CABINET_UNLOCK, SCORE_TRAIN_KEY, SCORE_RESCUE_PASSENGER, SCORE_SECURE_CAT, SCORE_INSTALL_FUSE, SCORE_LIFT_PASS, SCORE_PREPARE_TRAIN< SCORE_MISSION_VICTORY 
+    SCORE_KEY_COLLECT, SCORE_CLUE_FOUND, SCORE_CLUE_FOUND, SCORE_CLUE_FOUND, SCORE_CABINET_UNLOCK, SCORE_TRAIN_KEY, SCORE_RESCUE_PASSENGER, SCORE_SECURE_CAT, SCORE_INSTALL_FUSE, SCORE_LIFT_PASS, SCORE_PREPARE_TRAIN, SCORE_MISSION_VICTORY 
 };
 
 static const char* SCORE_ITEM_LABEL[NUM_SCORE_ITEMS] = {
@@ -91,7 +91,7 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor, int& playerRo
     char label[64];
     char version[64];
     fin >> label >> version;
-    if(!fin || !stringEquals(label, "TEL_LAST_TRAIN_SAVE"))
+    if(!fin || !stringEquals(label, "THE_LAST_TRAIN_SAVE"))
         return false;
 
     int pf = 0, pr = 0, en = 0, tm = 0, sc = 0, trips = 0, invCount = 0;
@@ -197,10 +197,10 @@ void writeGameSummaryReport(const char* filename, int score, int remainingEnergy
             done++;
             pointsCheck += SCORE_ITEM_POINTS[i];
         }
-        fout << " [" << (ok ? "X" : " ") << SCORE_ITEM_LABEL[i] << " (+" << SCORE_ITEM_POINTS[i] << ")\n";
+        fout << " [" << (ok ? "X" : " ") << "] "<< SCORE_ITEM_LABEL[i] << " (+" << SCORE_ITEM_POINTS[i] << ")\n";
     }
 
-    fout << "OBJECTIVES COMPLETED: " << done << " / " << NUM_SCORE_ITEMS << " (points from checklist: )" << pointsCheck << ")\n\n";
+    fout << "OBJECTIVES COMPLETED: " << done << " / " << NUM_SCORE_ITEMS << " (points from checklist: " << pointsCheck << ")\n\n";
 
     fout << "SESSION AUDIT (" << auditCount << " commands)\n";
     for(int i = 0; i < auditCount; i++)

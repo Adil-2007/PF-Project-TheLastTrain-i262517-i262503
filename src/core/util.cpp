@@ -65,7 +65,7 @@ void printHeader(const char* title)
 {
     cout << "\n========================================";
     cout << " " << title;
-    cout << "========================================\n";
+    cout << " ========================================\n";
 }
 
 void clearScreen()      // Clear screen and move cursor to top-left
