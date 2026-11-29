@@ -81,9 +81,11 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
     const int CELL = 13;
     const int LEFT = 8;
-    const char* border = "        +-------------+-------------+-------------+-------------+\n";
+    const char* border = "+-------------+-------------+-------------+-------------+\n";
 
-    cout << "\n\tThe LAST TRAIN - FACILITY MAP\n\n";
+    cout << "\n\t\tThe LAST TRAIN - FACILITY MAP\n\n";
+    for(int i = 0; i < LEFT; i++)
+            cout << ' ';
     cout << border;
     
     for(int f = NUM_FLOORS; f >= 1; f--)
@@ -123,6 +125,8 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
             cout << '|';
         }
         cout << "\n";
+        for(int i = 0; i < LEFT; i++)
+            cout << ' ';
         cout << border;
     }
     cout << " D = Door  W = Window  L = Locked door  # = Wall   = = Lift 1 (F1/F2, R2-R3)\n";
