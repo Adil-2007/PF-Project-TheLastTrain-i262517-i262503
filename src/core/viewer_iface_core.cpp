@@ -20,8 +20,8 @@ static void printBar(int value, int maxValue)
 void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int score, const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, int emergencyTripsLeft)
 {
     cout << "---------------------------------------------\n";
-    cout << " Location : F" << playerFloor << "-R" << playerRoom << " (" << getRoomName(playerFloor, playerRoom) << ")\n";
-    cout << " Energy : ";
+    cout << "Location : F" << playerFloor << "-R" << playerRoom << " (" << getRoomName(playerFloor, playerRoom) << ")\n";
+    cout << "Energy : ";
     printBar(energy, MAX_ENERGY);
     cout << " " << energy << "/" << MAX_ENERGY << "\n";
     cout << "Time : ";
@@ -41,7 +41,7 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
     }
 
     cout << "\n";
-    cout << " Lift 2 emergency Trips left: " << emergencyTripsLeft << "\n";
+    cout << "Lift 2 emergency Trips left: " << emergencyTripsLeft << "\n";
     cout << "---------------------------------------------\n";
 }
 
