@@ -83,7 +83,7 @@ bool parseRoomCode(const char* text, int& floor, int& room)
         return false;
     if(text[2] != '-')
         return false;
-    if(toupper((unsigned char)text[3] != 'R'))
+    if(toupper((unsigned char)text[3]) != 'R')
         return false;
     if(!isdigit((unsigned char)text[4]))
         return false;

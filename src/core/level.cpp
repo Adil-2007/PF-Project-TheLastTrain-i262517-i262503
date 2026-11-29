@@ -14,7 +14,7 @@ static const char* ROOM_NAMES[NUM_FLOORS][ROOMS_PER_FLOOR] = {{"Entrance lobby",
 // Reads building.txt
 bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
-    for(int i = 0; i < NUM_FLOORS; i++)                 // Start with an empty building
+    for(int i = 0; i < NUM_FLOORS; i++)                 // Starting with an empty building
     {
         for(int f = 0; f < ROOMS_PER_FLOOR - 1; f++)
         {

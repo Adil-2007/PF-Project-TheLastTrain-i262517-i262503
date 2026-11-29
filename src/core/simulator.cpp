@@ -108,7 +108,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
     if (conn == CONN_LIFT2 && !lift2Operational) 
     {
         emergencyTripsLeft--;
-        std::cout << "(Emergency Access Card used - trips left: " << emergencyTripsLeft << ")\n";
+        cout << "(Emergency Access Card used - trips left: " << emergencyTripsLeft << ")\n";
     }
 
     applyResourceDelta(energy, time, dE, dT);
@@ -156,7 +156,7 @@ bool handleInspectCommand(int currentFloor, int currentRoom,
         {
             objectives[clueObjs[i]] = true;
             applyScoreDelta(score, SCORE_CLUE_FOUND);
-            std::cout << "  >> You found clue digit " << clueSymbols[i] << "! (+"
+            cout << "  >> You found clue digit " << clueSymbols[i] << "! (+"
                       << SCORE_CLUE_FOUND << " points)\n";
         }
     }
@@ -176,7 +176,7 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
     int pos = findInRoom(roomEntities, currentFloor, currentRoom, entityCount, itemSymbol);
     if (pos == -1) 
     {
-        std::cout << "There is no '" << itemSymbol << "' in this room.\n";
+        cout << "There is no '" << itemSymbol << "' in this room.\n";
         return false;
     }
 
@@ -213,7 +213,7 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
     {
         if (!addItem(inventory, inventoryCount, itemSymbol)) 
         {
-            std::cout << "Your inventory is full.\n";
+            cout << "Your inventory is full.\n";
             return false;
         }
     }
@@ -368,7 +368,7 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
 
         if (!isAt(currentFloor, currentRoom, 3, 3) || objectives[OBJ_CAT_SECURED]) 
         {
-            std::cout << "There is no cat here. The cat is in F3-R3.\n";
+            cout << "There is no cat here. The cat is in F3-R3.\n";
             return false;
         }
 
@@ -482,6 +482,20 @@ bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIV
     return false;
 }
 
+static bool readLine(char* buf, int size)
+{
+    if(!cin.getline(buf, size))
+    {
+        if(cin.eof())
+            return false;
+        cin.clear();
+        cin.ignore(10000, '\n');
+        buf[0] = '\0';
+        return true;
+    }
+    trimWhitespace(buf);
+    return true;
+}
 
 // Main loop
 void runSimulation(int& playerFloor, int& playerRoom,
@@ -496,20 +510,29 @@ void runSimulation(int& playerFloor, int& playerRoom,
     bool loaded = false;
 
     // Start menu 
-    cout << "1) New game\n2) Load saved game (" << SAVE_FILE << ")\nChoice: ";
-    if (!std::cin.getline(line, MAX_LINE_LEN)) 
-    return;
-    trimWhitespace(line);
 
-    if (stringEquals(line, "2")) 
+    while(true)
     {
-        loaded = loadGameStateFromFile(SAVE_FILE, playerFloor, playerRoom, energy, time, score,
-                                       inventory, inventoryCount, objectives, emergencyTripsLeft,
-                                       roomEntities, entityCounts);
-        if (loaded) 
-        cout << "Saved game loaded.\n";
-        else 
-        cout << "Could not load a saved game. Starting a new game.\n";
+        cout << "1) New game\n2) Load saved game (" << SAVE_FILE << ")\nChoice: ";
+        
+        if(!readLine(line, MAX_LINE_LEN))
+            return;
+        
+        if(stringEquals(line, "1"))
+            break;
+
+        if(stringEquals(line, "2"))
+        {
+            loaded = loadGameStateFromFile(SAVE_FILE, playerFloor, playerRoom, energy, time, score,
+                                        inventory, inventoryCount, objectives, emergencyTripsLeft,
+                                        roomEntities, entityCounts);
+            if (loaded) 
+                cout << "Saved game loaded.\n";
+            else 
+                cout << "Could not load a saved game. Starting a new game.\n";
+            break;
+        }
+        cout << "Invalid choice. Please enter 1 or 2. \n\n";
     }
 
     // Choose the starting room
@@ -517,8 +540,8 @@ void runSimulation(int& playerFloor, int& playerRoom,
     {
         renderAsciiBuilding(0, 0);
         while (true) {
-            std::cout << "Choose your starting room: ";
-            if (!std::cin.getline(line, MAX_LINE_LEN)) 
+            cout << "Choose your starting room: ";
+            if (!cin.getline(line, MAX_LINE_LEN)) 
             return;
             trimWhitespace(line);
             int f = 0, r = 0;
@@ -545,7 +568,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
 
 
 
-        if (!std::cin.getline(line, MAX_LINE_LEN)) {
+        if (!cin.getline(line, MAX_LINE_LEN)) {
             quit = true; 
             break;
         }
@@ -580,7 +603,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
         else if (stringEquals(cmd, "collect") || stringEquals(cmd, "pick") || stringEquals(cmd, "take")) 
         {
             if (arg[0] == '\0') {
-                std::cout << "Usage: collect <symbol>   (e.g. collect <)\n";
+                cout << "Usage: collect <symbol>   (e.g. collect <)\n";
             }
             else 
             {
